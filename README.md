@@ -1,59 +1,60 @@
-# EstiloDorado
+# Estilo Dorado
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.8.
+Sistema de ventas de la tienda **Estilo Dorado** (Cerro de Pasco). El cliente compra por la página web o por la aplicación del celular. La tienda administra productos, stock, pedidos, proveedores y reportes desde un panel web. Un asistente, **Dori**, recomienda productos y responde con información real de la tienda.
 
-## Development server
+El proyecto está dividido en tres repositorios. Los tres forman un solo sistema.
 
-To start a local development server, run:
+| Parte | Repositorio | Qué hace |
+| --- | --- | --- |
+| Tienda y administración | [EstiloDoradoAngular](https://github.com/gatitomatrix/EstiloDoradoAngular) | Página de la tienda y panel del administrador |
+| Servidor | [EstiloDoradoLaravel](https://github.com/gatitomatrix/EstiloDoradoLaravel) | Datos, pedidos, inventario, pagos, comprobantes, correos y Dori |
+| Aplicación móvil | [EstiloDoradoMovil](https://github.com/gatitomatrix/EstiloDoradoMovil) | La misma tienda en Android |
+
+En línea:
+
+- Tienda: [https://estilodorado.net.pe](https://estilodorado.net.pe)
+- Servidor: [https://estilo-dorado-api.onrender.com/api](https://estilo-dorado-api.onrender.com/api)
+
+## Qué hace el cliente
+
+- Ver el catálogo, buscar productos y armar el carrito.
+- Crear una cuenta o entrar con Google.
+- Elegir recojo en tienda o envío (Pasco, Huancayo, Lima y Callao).
+- Pagar con tarjeta o Yape, o en efectivo al recoger en tienda.
+- Pedir boleta o factura cuando el pago es electrónico.
+- Ver sus compras, el estado del pedido y el comprobante.
+- Hablar con Dori para elegir un producto, revisar sus últimos pedidos o pedir el contacto de la tienda.
+
+## Qué hace la tienda
+
+El panel de administración está solo en la web. Ahí se puede:
+
+- Ver y actualizar productos. El stock no se cambia desde la ficha del producto.
+- Registrar entradas y ajustes de inventario. La salida se confirma cuando el pedido pasa a entregado. Si se cancela, el stock regresa.
+- Administrar proveedores y pedidos.
+- Activar o apagar una promoción.
+- Ver reportes por rango de fechas.
+- Revisar **Consultas Dori** (lo que preguntó cada cliente) e **Interés Dori** (qué productos se buscaron o se agregaron desde el chat).
+
+## Cómo se conectan
+
+La web y la aplicación no guardan la base de datos. Las dos llaman al servidor. El servidor guarda clientes, productos, pedidos, stock y las conversaciones de Dori.
+
+Los correos salen desde el servidor: bienvenida al crear la cuenta, código para recuperar la contraseña, aviso cuando la contraseña cambia y aviso en cada cambio de estado del pedido. Si el pago ya se hizo, el correo puede incluir el comprobante.
+
+## Dori
+
+Dori está en la tienda web y en la aplicación. Responde con productos del catálogo (foto, precio y stock) y el cliente puede agregarlos al carrito desde el chat. Si la persona inició sesión, le muestra sus últimos pedidos y el WhatsApp de la tienda. Si no ha entrado, no entrega datos de otros clientes ni el número de contacto.
+
+## Este repositorio
+
+Este repositorio es la **página web**: la tienda que ve el cliente y el panel que usa la tienda. Se publicó en [estilodorado.net.pe](https://estilodorado.net.pe). No tiene base de datos propia: consume el servidor de [EstiloDoradoLaravel](https://github.com/gatitomatrix/EstiloDoradoLaravel).
+
+Para verla en local, dentro de esta carpeta:
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+La tienda queda en `http://localhost:4200/`.
